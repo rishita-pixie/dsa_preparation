@@ -11,18 +11,21 @@
  */
 class Solution {
 public:
-int solve(TreeNode* root,int& res){
+int sums(TreeNode* root,int &sum){
     if(root==nullptr) return 0;
-    int l=solve(root->left,res);
-    int r=solve(root->right,res);
-    int temp=max(max(l,r)+root->val,root->val);
-    int ans=max(temp,root->val+l+r);
-    res=max(res,ans);
+    int left=sums(root->left,sum);
+    int right=sums(root->right,sum);
+    //maximum side of tree + node
+   int temp=max(max(left,right)+root->val,root->val);
+   //maximum of the one side+node or both sides+node
+   int ans=max(temp,left+right+root->val);
+   
+   sum=max(sum,ans);
     return temp;
 }
     int maxPathSum(TreeNode* root) {
-       int res=INT_MIN;
-       solve(root,res);
-       return res; 
+        int sum=INT_MIN;
+        sums(root,sum);
+       return sum;
     }
 };
