@@ -11,13 +11,13 @@
  */
 class Solution {
 public:
-bool same(TreeNode* p,TreeNode*q){
-    if(p==nullptr||q==nullptr) return p==q;
-    if(p->val!=q->val) return false;
-
-    return same(p->left,q->right)&&same(p->right,q->left);
+bool same(TreeNode* p,TreeNode* q){
+ if(p==nullptr||q==nullptr) return p==q;
+ if(p->val!=q->val) return false;
+ return same(p->left,q->right)&&same(p->right,q->left);   
 }
     bool isSymmetric(TreeNode* root) {
-     return (root==nullptr||same(root->left,root->right));   
+  if(root==nullptr) return true;
+  return same(root->left,root->right); 
     }
 };
