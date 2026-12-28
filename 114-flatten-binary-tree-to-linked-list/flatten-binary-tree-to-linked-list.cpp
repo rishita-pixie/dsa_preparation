@@ -12,19 +12,20 @@
 class Solution {
 public:
     void flatten(TreeNode* root) {
-        if(!root) return;
-        TreeNode* node=root;
-        while(node!=nullptr){
-            TreeNode* temp=node->left;
-            if(node->left!=nullptr){
-                while(temp->right!=nullptr) {
-                    temp=temp->right;
-                }
-                temp->right=node->right;
-                node->right=node->left;
-                node->left=nullptr;
-            }
-            node=node->right;
-        }
+    if(!root) return;
+    TreeNode* node=root;
+    while(node!=nullptr){
+    if(node->left!=nullptr){
+        TreeNode* temp=node->left;
+        while(temp->right!=nullptr) temp=temp->right;
+   
+   temp->right=node->right;
+   node->right=node->left;
+   node->left=nullptr;
+
+    }
+    node=node->right;
+    }
+    
     }
 };
